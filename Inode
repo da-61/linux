@@ -1,0 +1,14 @@
+
+    Identifier les sous-répertoires les plus lourds en inodes
+    Pour affiner l’analyse, utilisez cette commande pour voir quels sous-répertoires de /home contiennent le plus de fichiers :
+
+
+# sudo find /(qui correspond) -maxdepth 2 -type d -exec sh -c 'echo -n "{}: "; find "{}" -type f | wc -l' ; | sort -n -k 2
+
+--
+
+    Analyser les fichiers temporaires ou inutiles
+
+Vérifiez les caches, logs, téléchargements, etc. :
+
+# sudo find /(qui correspond) -type f -name ".tmp" -o -name ".log" -o -name "*.cache" | wc -l
